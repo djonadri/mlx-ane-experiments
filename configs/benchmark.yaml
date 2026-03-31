@@ -1,0 +1,25 @@
+# Benchmark configuration
+benchmark:
+  n_warmup: 10
+  n_iterations: 100
+  batch_size: 1
+  seq_len: 1          # decode = 1 token at a time
+
+  # Sweep dimensions for crossover analysis
+  sweep_d_model: [512, 1024, 2048, 4096]
+  sweep_d_ff: [2048, 4096, 8192, 16384]
+
+profiling:
+  # Handoff microbenchmark
+  n_warmup: 5
+  n_iterations: 50
+  tensor_sizes:
+    - [1, 1, 512]
+    - [1, 1, 1024]
+    - [1, 1, 2048]
+    - [1, 1, 4096]
+    - [1, 1, 8192]
+
+output:
+  format: "jsonl"       # jsonl or csv
+  dir: "results"

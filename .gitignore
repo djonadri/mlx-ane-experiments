@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+
+# CoreML exports (large, regenerable via scripts)
+exported/
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/*.html
+
+# macOS
+.DS_Store
+
+# Env
+.venv/
+venv/
+
+# IDE / tools
+.claude/

@@ -1,0 +1,20 @@
+# Toy MoE configuration for initial experiments
+model:
+  d_model: 2048
+  d_ff: 8192
+  n_experts: 4
+  top_k: 2
+  n_shared_experts: 1
+
+# Qwen3.5-35B-A3B reference dimensions
+# Uncomment to test at real scale
+# model:
+#   d_model: 2048
+#   d_ff: 8192
+#   n_experts: 256
+#   top_k: 8
+#   n_shared_experts: 1
+
+export:
+  compute_units: "CPU_AND_NE"  # Options: CPU_AND_NE, ALL, CPU_ONLY
+  output_dir: "exported"

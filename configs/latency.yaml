@@ -1,0 +1,47 @@
+# Latency-focused experiment configuration.
+#
+# This config captures the new research direction: measuring WHERE TIME GOES
+# during single-user decode on Apple Silicon. The north-star metric is
+# communication_fraction — what % of decode time is coordination overhead.
+#
+# Based on Qwen3.5-35B-A3B architecture (simplified).
+
+model:
+  d_model: 2048
+  d_ff: 8192
+  n_heads: 16
+  head_dim: 128
+  n_kv_heads: 4              # GQA ratio 4:1
+  n_experts: 4
+  top_k: 2
+  n_shared_experts: 1
+  shared_expert_d_ff: 8192
+  n_layers: 4                # start small, scale up
+  max_seq_len: 2048
+  rope_theta: 10000.0
+  rms_norm_eps: 1e-6
+  norm_topk_prob: true
+
+execution:
+  # Sync strategies — the core experimental variable:
+  #   "eager" — mx.eval() after every op (max sync stalls, per-op timing)
+  #   "lazy"  — mx.eval() at layer boundaries (fewer sync points)
+  #   "graph" — mx.compile() the layer forward (minimum overhead)
+  # The difference between eager and graph = total coordination tax.
+  sync_strategy: "lazy"
+
+  # Phase 3 optimization flags:
+  use_async_eval: true           # mx.async_eval() token-ahead pipelining
+  use_compiled_ops: true         # mx.compile() on routing gate, SwiGLU
+  use_stream_isolation: true     # mx.new_stream() for stream isolation
+  cache_clear_interval: 256      # mx.clear_cache() every N tokens
+
+  # Phase 4 hybrid dispatch:
+hybrid:
+  coreml_expert_ids: [0, 1]        # which experts to offload to CoreML/ANE
+  compute_units: "CPU_AND_NE"      # CPU_AND_NE, ALL, CPU_ONLY
+  model_dir: "exported"            # directory for .mlpackage files
+
+profiling:
+  n_warmup: 10
+  n_iterations: 100

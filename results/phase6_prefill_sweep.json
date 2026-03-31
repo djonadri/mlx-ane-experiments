@@ -1,0 +1,203 @@
+{
+  "sweep_config": {
+    "d_models": [
+      128,
+      512,
+      2048
+    ],
+    "seq_lens": [
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "n_layers": 2,
+    "n_warmup": 3,
+    "n_iterations": 10,
+    "batch_size": 1
+  },
+  "results": [
+    {
+      "d_model": 128,
+      "seq_len": 32,
+      "mlx_ms": 1.715,
+      "coreml_ms": 1.388,
+      "predict_ms": 1.359,
+      "bridge_ms": 0.015,
+      "speedup": 1.236,
+      "winner": "CoreML"
+    },
+    {
+      "d_model": 128,
+      "seq_len": 64,
+      "mlx_ms": 2.002,
+      "coreml_ms": 2.388,
+      "predict_ms": 2.311,
+      "bridge_ms": 0.016,
+      "speedup": 0.838,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 128,
+      "seq_len": 128,
+      "mlx_ms": 2.254,
+      "coreml_ms": 5.279,
+      "predict_ms": 4.469,
+      "bridge_ms": 0.039,
+      "speedup": 0.427,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 128,
+      "seq_len": 256,
+      "mlx_ms": 2.873,
+      "coreml_ms": 9.077,
+      "predict_ms": 8.97,
+      "bridge_ms": 0.049,
+      "speedup": 0.317,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 128,
+      "seq_len": 512,
+      "mlx_ms": 1.624,
+      "coreml_ms": 20.338,
+      "predict_ms": 16.803,
+      "bridge_ms": 0.078,
+      "speedup": 0.08,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 128,
+      "seq_len": 1024,
+      "mlx_ms": 4.427,
+      "coreml_ms": 44.097,
+      "predict_ms": 46.518,
+      "bridge_ms": 0.089,
+      "speedup": 0.1,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 512,
+      "seq_len": 32,
+      "mlx_ms": 3.352,
+      "coreml_ms": 8.097,
+      "predict_ms": 7.548,
+      "bridge_ms": 0.039,
+      "speedup": 0.414,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 512,
+      "seq_len": 64,
+      "mlx_ms": 2.811,
+      "coreml_ms": 12.66,
+      "predict_ms": 11.77,
+      "bridge_ms": 0.04,
+      "speedup": 0.222,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 512,
+      "seq_len": 128,
+      "mlx_ms": 3.316,
+      "coreml_ms": 23.082,
+      "predict_ms": 25.018,
+      "bridge_ms": 0.069,
+      "speedup": 0.144,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 512,
+      "seq_len": 256,
+      "mlx_ms": 3.94,
+      "coreml_ms": 42.229,
+      "predict_ms": 38.819,
+      "bridge_ms": 0.058,
+      "speedup": 0.093,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 512,
+      "seq_len": 512,
+      "mlx_ms": 6.691,
+      "coreml_ms": 91.218,
+      "predict_ms": 91.741,
+      "bridge_ms": 0.133,
+      "speedup": 0.073,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 512,
+      "seq_len": 1024,
+      "mlx_ms": 14.473,
+      "coreml_ms": 222.355,
+      "predict_ms": 216.941,
+      "bridge_ms": 0.21,
+      "speedup": 0.065,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 2048,
+      "seq_len": 32,
+      "mlx_ms": 19.417,
+      "coreml_ms": 97.515,
+      "predict_ms": 96.453,
+      "bridge_ms": 0.045,
+      "speedup": 0.199,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 2048,
+      "seq_len": 64,
+      "mlx_ms": 24.015,
+      "coreml_ms": 132.566,
+      "predict_ms": 128.241,
+      "bridge_ms": 0.062,
+      "speedup": 0.181,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 2048,
+      "seq_len": 128,
+      "mlx_ms": 35.103,
+      "coreml_ms": 210.498,
+      "predict_ms": 194.813,
+      "bridge_ms": 0.176,
+      "speedup": 0.167,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 2048,
+      "seq_len": 256,
+      "mlx_ms": 48.225,
+      "coreml_ms": 319.627,
+      "predict_ms": 324.969,
+      "bridge_ms": 0.129,
+      "speedup": 0.151,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 2048,
+      "seq_len": 512,
+      "mlx_ms": 78.718,
+      "coreml_ms": 742.117,
+      "predict_ms": 709.251,
+      "bridge_ms": 0.372,
+      "speedup": 0.106,
+      "winner": "MLX"
+    },
+    {
+      "d_model": 2048,
+      "seq_len": 1024,
+      "mlx_ms": 155.399,
+      "coreml_ms": 1567.69,
+      "predict_ms": 1548.063,
+      "bridge_ms": 0.686,
+      "speedup": 0.099,
+      "winner": "MLX"
+    }
+  ]
+}

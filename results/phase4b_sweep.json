@@ -1,0 +1,47 @@
+{
+  "sweep_config": {
+    "d_models": [128, 512, 1024, 2048],
+    "batch_sizes": [1, 4, 8, 16, 32],
+    "n_tokens": 30,
+    "n_warmup": 5,
+    "n_layers": 2,
+    "n_experts": 4,
+    "top_k": 2,
+    "note": "d_model=4096 skipped (disk space). Format: MLX ms/tok / Hybrid ms/tok"
+  },
+  "results_table": {
+    "header": ["d_model", "B=1", "B=4", "B=8", "B=16", "B=32"],
+    "rows": [
+      [128,  "0.45/2.10", "0.92/2.95", "0.55/3.24", "0.91/5.69", "1.67/9.20"],
+      [512,  "0.80/3.16", "1.07/4.59", "1.09/7.50", "1.45/9.85", "1.80/13.29"],
+      [1024, "1.56/7.89", "3.16/11.73", "3.64/14.06", "4.79/15.86", "5.25/20.49"],
+      [2048, "5.81/38.88", "12.63/49.16", "18.33/49.18", "26.91/55.55", "18.95/61.82"]
+    ]
+  },
+  "results": [
+    {"d_model": 128, "batch_size": 1, "mlx_ms": 0.450, "hybrid_ms": 2.095, "delta_ms": 1.646, "delta_pct": 365.9, "winner": "MLX"},
+    {"d_model": 128, "batch_size": 4, "mlx_ms": 0.921, "hybrid_ms": 2.949, "delta_ms": 2.028, "delta_pct": 220.1, "winner": "MLX"},
+    {"d_model": 128, "batch_size": 8, "mlx_ms": 0.549, "hybrid_ms": 3.243, "delta_ms": 2.695, "delta_pct": 490.9, "winner": "MLX"},
+    {"d_model": 128, "batch_size": 16, "mlx_ms": 0.913, "hybrid_ms": 5.688, "delta_ms": 4.775, "delta_pct": 523.3, "winner": "MLX"},
+    {"d_model": 128, "batch_size": 32, "mlx_ms": 1.670, "hybrid_ms": 9.200, "delta_ms": 7.530, "delta_pct": 450.9, "winner": "MLX"},
+
+    {"d_model": 512, "batch_size": 1, "mlx_ms": 0.802, "hybrid_ms": 3.160, "delta_ms": 2.358, "delta_pct": 294.1, "winner": "MLX"},
+    {"d_model": 512, "batch_size": 4, "mlx_ms": 1.065, "hybrid_ms": 4.588, "delta_ms": 3.522, "delta_pct": 330.7, "winner": "MLX"},
+    {"d_model": 512, "batch_size": 8, "mlx_ms": 1.089, "hybrid_ms": 7.496, "delta_ms": 6.407, "delta_pct": 588.3, "winner": "MLX"},
+    {"d_model": 512, "batch_size": 16, "mlx_ms": 1.454, "hybrid_ms": 9.851, "delta_ms": 8.397, "delta_pct": 577.4, "winner": "MLX"},
+    {"d_model": 512, "batch_size": 32, "mlx_ms": 1.800, "hybrid_ms": 13.290, "delta_ms": 11.490, "delta_pct": 638.3, "winner": "MLX"},
+
+    {"d_model": 1024, "batch_size": 1, "mlx_ms": 1.560, "hybrid_ms": 7.887, "delta_ms": 6.327, "delta_pct": 405.5, "winner": "MLX"},
+    {"d_model": 1024, "batch_size": 4, "mlx_ms": 3.163, "hybrid_ms": 11.729, "delta_ms": 8.566, "delta_pct": 270.8, "winner": "MLX"},
+    {"d_model": 1024, "batch_size": 8, "mlx_ms": 3.636, "hybrid_ms": 14.058, "delta_ms": 10.422, "delta_pct": 286.6, "winner": "MLX"},
+    {"d_model": 1024, "batch_size": 16, "mlx_ms": 4.786, "hybrid_ms": 15.860, "delta_ms": 11.074, "delta_pct": 231.4, "winner": "MLX"},
+    {"d_model": 1024, "batch_size": 32, "mlx_ms": 5.250, "hybrid_ms": 20.490, "delta_ms": 15.240, "delta_pct": 290.3, "winner": "MLX"},
+
+    {"d_model": 2048, "batch_size": 1, "mlx_ms": 5.812, "hybrid_ms": 38.879, "delta_ms": 33.068, "delta_pct": 569.0, "winner": "MLX"},
+    {"d_model": 2048, "batch_size": 4, "mlx_ms": 12.633, "hybrid_ms": 49.161, "delta_ms": 36.528, "delta_pct": 289.1, "winner": "MLX"},
+    {"d_model": 2048, "batch_size": 8, "mlx_ms": 18.333, "hybrid_ms": 49.185, "delta_ms": 30.852, "delta_pct": 168.3, "winner": "MLX"},
+    {"d_model": 2048, "batch_size": 16, "mlx_ms": 26.911, "hybrid_ms": 55.547, "delta_ms": 28.636, "delta_pct": 106.4, "winner": "MLX"},
+    {"d_model": 2048, "batch_size": 32, "mlx_ms": 18.950, "hybrid_ms": 61.820, "delta_ms": 42.870, "delta_pct": 226.3, "winner": "MLX"}
+  ],
+  "conclusion": "No crossover found. MLX wins at all tested (d_model, batch_size) configurations. CoreML bridge overhead (~10ms per predict() call x 2 layers = ~20ms minimum) dominates even when batching all experts into one call and amortizing across batch=32."
+}

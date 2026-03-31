@@ -1,0 +1,9 @@
+mlx>=0.18.0
+coremltools>=7.0
+torch>=2.1.0
+numpy>=1.24.0
+pyyaml>=6.0
+pytest>=7.0
+matplotlib>=3.7
+pyobjc-core>=10.0
+pyobjc-framework-IOSurface>=10.0
